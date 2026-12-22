@@ -1,0 +1,15 @@
+[Unit]
+Description=Frontier Super-Studio Production VM Stack
+Requires=docker.service
+After=docker.service network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=/opt/frontier-super-studio
+ExecStart=/usr/bin/bash /opt/frontier-super-studio/infra/scripts/deploy-vm.sh
+ExecStop=/usr/bin/docker compose -f /opt/frontier-super-studio/infra/docker-compose.prod.yml down
+TimeoutStartSec=300
+
+[Install]
+WantedBy=multi-user.target

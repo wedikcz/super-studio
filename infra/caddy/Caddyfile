@@ -1,0 +1,40 @@
+{
+  admin off
+  servers {
+    timeouts {
+      read_body 30s
+      read_header 10s
+      write 120s
+      idle 120s
+    }
+  }
+}
+
+{$STUDIO_DOMAIN:localhost} {
+  encode zstd gzip
+
+  header {
+    Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+    X-Content-Type-Options "nosniff"
+    Referrer-Policy "strict-origin-when-cross-origin"
+    X-XSS-Protection "0"
+    Permissions-Policy "geolocation=(), camera=()"
+    -Server
+  }
+
+  # SSE & OpenAI / Anthropic / Interactions streaming compatibility
+  @streaming {
+    path /api/chat/stream /v1/chat/completions /v1/responses /v1/messages
+  }
+
+  reverse_proxy @streaming frontier-gateway:3000 {
+    flush_interval -1
+    header_up X-Real-IP {remote_host}
+    header_up X-Forwarded-Proto {scheme}
+  }
+
+  reverse_proxy frontier-gateway:3000 {
+    header_up X-Real-IP {remote_host}
+    header_up X-Forwarded-Proto {scheme}
+  }
+}

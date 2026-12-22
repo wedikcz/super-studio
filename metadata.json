@@ -1,0 +1,6 @@
+{
+  "name": "Frontier Super-Studio",
+  "description": "Self-hosted AI workbench with Unified Executive Chat, Deep Thinking mode, Live Sandboxed Canvas, Hardware Auto-Profiler, Client Device Telemetry Adapter, Defensive Audit Console, and Phase 1–6 infrastructure blueprint repository.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
